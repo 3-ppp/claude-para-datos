@@ -1,0 +1,7 @@
+# Superpowers plugin cache and specs
+.claude/
+docs/superpowers/
+
+# OS noise
+.DS_Store
+Thumbs.db
