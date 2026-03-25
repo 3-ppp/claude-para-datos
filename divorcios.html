@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divorcios en CABA — Claude para datos</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <main class="container">
+    <nav>
+      <a href="index.html">← Claude para datos</a>
+      <button id="theme-toggle" aria-label="Cambiar tema">🌙</button>
+    </nav>
+
+    <header>
+      <h1>Divorcios en CABA</h1>
+      <p class="card-meta">Marzo 2026</p>
+    </header>
+
+    <section>
+      <p><em>Resultados del análisis próximamente.</em></p>
+    </section>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    function updateIcon() {
+      toggle.textContent = html.getAttribute('data-theme') === 'dark' ? '☀' : '🌙';
+    }
+
+    updateIcon();
+
+    toggle.addEventListener('click', function () {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateIcon();
+    });
+  </script>
+</body>
+</html>
