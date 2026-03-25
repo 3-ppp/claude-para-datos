@@ -10,6 +10,71 @@
     crossorigin="anonymous"
   />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 700px) {
+      .findings-grid { grid-template-columns: 1fr; }
+    }
+    .finding-card {
+      border: 1px solid var(--pico-muted-border-color);
+      padding: 1rem 1.2rem;
+    }
+    .finding-card .stat {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: var(--pico-primary);
+      line-height: 1.2;
+    }
+    .finding-card .label {
+      font-size: 0.85rem;
+      color: var(--pico-muted-color);
+      margin-top: 0.2rem;
+    }
+    .chart-img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--pico-muted-border-color);
+    }
+    .chart-caption {
+      font-size: 0.82rem;
+      color: var(--pico-muted-color);
+      margin-top: 0.4rem;
+      margin-bottom: 2rem;
+    }
+    table { font-size: 0.88rem; }
+    th { white-space: nowrap; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.neg { color: #c0392b; }
+    td.pos { color: var(--pico-primary); }
+    .corr-table td.num { font-size: 0.85rem; }
+    .sig { font-weight: bold; }
+    .downloads {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .downloads a {
+      font-size: 0.875rem;
+      border: 1px solid var(--pico-primary);
+      padding: 0.3rem 0.75rem;
+      color: var(--pico-primary);
+      text-decoration: none;
+    }
+    .downloads a:hover { background: var(--pico-primary); color: white; }
+    .note {
+      font-size: 0.82rem;
+      color: var(--pico-muted-color);
+      border-left: 3px solid var(--pico-muted-border-color);
+      padding-left: 0.75rem;
+      margin-top: 0.5rem;
+    }
+  </style>
   <script>
     (function () {
       const stored = localStorage.getItem('theme');
@@ -26,13 +91,164 @@
     </nav>
 
     <header>
-      <h1>Divorcios en CABA</h1>
+      <h1>Divorcios en CABA y ciclo económico</h1>
       <p class="card-meta">Marzo 2026</p>
+      <p>¿Los divorcios en la Ciudad de Buenos Aires siguen el pulso de la economía? Analizamos la serie histórica de divorcios (1987–2024) y la cruzamos con el Producto Geográfico Bruto de la Ciudad para el período de solapamiento (2004–2024).</p>
     </header>
 
+    <!-- HALLAZGOS CLAVE -->
     <section>
-      <p><em>Resultados del análisis próximamente.</em></p>
+      <h2>Hallazgos clave</h2>
+      <div class="findings-grid">
+        <div class="finding-card">
+          <div class="stat">r = 0,58</div>
+          <div class="label">Correlación de Pearson entre variación % del PGB y variación % de divorcios (p = 0,008)</div>
+        </div>
+        <div class="finding-card">
+          <div class="stat">−44,7%</div>
+          <div class="label">Caída de divorcios en 2020, el mayor descenso registrado en la serie histórica</div>
+        </div>
+        <div class="finding-card">
+          <div class="stat">+41,3%</div>
+          <div class="label">Aumento de divorcios en 2017, probablemente por el efecto del nuevo Código Civil (2015)</div>
+        </div>
+      </div>
     </section>
+
+    <!-- DATOS Y FUENTES -->
+    <section>
+      <h2>Datos y fuentes</h2>
+      <p>Se utilizaron dos series del <strong>Instituto de Estadística y Censos de la Ciudad de Buenos Aires (INDEC-GCBA)</strong>:</p>
+      <ul>
+        <li><strong>Divorcios vinculares y tasa bruta de divorcialidad</strong> según año de inscripción. CABA, 1987–2024. La tasa expresa divorcios por cada mil habitantes.</li>
+        <li><strong>Producto Geográfico Bruto (PGB) a precios básicos</strong>, índice base 2004=100, a precios constantes de 2004, desagregado en 14 sectores económicos. CABA, 2004–2024 (2023 y 2024 son datos provisorios).</li>
+      </ul>
+      <div class="downloads">
+        <a href="divorcios/divorcios_caba.xlsx" download>Descargar divorcios_caba.xlsx</a>
+        <a href="divorcios/pgb_caba_indice.xlsx" download>Descargar pgb_caba_indice.xlsx</a>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 1 -->
+    <section>
+      <h2>Tasa de divorcialidad y variación del PGB (2004–2024)</h2>
+      <img
+        src="divorcios/grafico_tasa_pgb.png"
+        alt="Gráfico de doble eje: tasa de divorcialidad (línea azul) y variación % del PGB (barras verdes/rojas) para CABA 2004-2024"
+        class="chart-img"
+      />
+      <p class="chart-caption">
+        Eje izquierdo: variación % interanual del PGB (barras rojas = contracción). Eje derecho: tasa bruta de divorcialidad por mil habitantes (línea azul).
+      </p>
+      <p>La <strong>crisis de 2009</strong> produjo una caída leve pero consistente en los divorcios. El <strong>pico de 2017</strong> (+41%) ocurrió con un PGB prácticamente plano, lo que sugiere un efecto institucional: el nuevo Código Civil y Comercial (vigente desde 2015) simplificó el trámite de divorcio, liberando una demanda represada. El <strong>colapso de 2020</strong> es el evento más extremo de la serie y responde al cierre de juzgados durante la pandemia, no a una caída de la voluntad de divorciarse.</p>
+    </section>
+
+    <!-- GRÁFICO 2 -->
+    <section>
+      <h2>Relación entre variación del PGB y variación de divorcios</h2>
+      <img
+        src="divorcios/grafico_scatter_pgb_divorcios.png"
+        alt="Scatter plot: variación % del PGB (eje X) vs variación % de divorcios (eje Y), con línea de regresión. CABA 2005-2024."
+        class="chart-img"
+      />
+      <p class="chart-caption">
+        Cada punto es un año. La línea discontinua roja es la regresión lineal (r = 0,58, p = 0,008).
+      </p>
+      <p>La correlación positiva es estadísticamente significativa, pero <strong>2020 y 2021 la dominan</strong>: son el par de outliers más extremos del conjunto. El resto de los puntos se agrupan cerca del origen con dispersión considerable. <strong>2017</strong> queda visiblemente por encima de la línea de regresión, reafirmando que ese año responde a una lógica distinta al ciclo económico.</p>
+    </section>
+
+    <!-- TABLA COMBINADA -->
+    <section>
+      <h2>Serie combinada (2004–2024)</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Año</th>
+              <th class="num">Divorcios</th>
+              <th class="num">Tasa (‰)</th>
+              <th class="num">Var% divorcios</th>
+              <th class="num">PGB (idx)</th>
+              <th class="num">Var% PGB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2004</td><td class="num">6.939</td><td class="num">2,30</td><td class="num">—</td><td class="num">100,00</td><td class="num">—</td></tr>
+            <tr><td>2005</td><td class="num">7.045</td><td class="num">2,30</td><td class="num pos">+1,5%</td><td class="num">110,52</td><td class="num pos">+10,5%</td></tr>
+            <tr><td>2006</td><td class="num">6.919</td><td class="num">2,30</td><td class="num neg">−1,8%</td><td class="num">123,23</td><td class="num pos">+11,5%</td></tr>
+            <tr><td>2007</td><td class="num">7.559</td><td class="num">2,50</td><td class="num pos">+9,2%</td><td class="num">133,72</td><td class="num pos">+8,5%</td></tr>
+            <tr><td>2008</td><td class="num">6.918</td><td class="num">2,30</td><td class="num neg">−8,5%</td><td class="num">139,34</td><td class="num pos">+4,2%</td></tr>
+            <tr><td>2009</td><td class="num">6.080</td><td class="num">1,99</td><td class="num neg">−12,1%</td><td class="num">139,22</td><td class="num neg">−0,1%</td></tr>
+            <tr><td>2010</td><td class="num">6.594</td><td class="num">2,16</td><td class="num pos">+8,5%</td><td class="num">149,17</td><td class="num pos">+7,1%</td></tr>
+            <tr><td>2011</td><td class="num">6.664</td><td class="num">2,17</td><td class="num pos">+1,1%</td><td class="num">158,08</td><td class="num pos">+6,0%</td></tr>
+            <tr><td>2012</td><td class="num">5.866</td><td class="num">1,91</td><td class="num neg">−12,0%</td><td class="num">160,57</td><td class="num pos">+1,6%</td></tr>
+            <tr><td>2013</td><td class="num">5.772</td><td class="num">1,90</td><td class="num neg">−1,6%</td><td class="num">162,95</td><td class="num pos">+1,5%</td></tr>
+            <tr><td>2014</td><td class="num">5.539</td><td class="num">1,82</td><td class="num neg">−4,0%</td><td class="num">160,42</td><td class="num neg">−1,6%</td></tr>
+            <tr><td>2015</td><td class="num">5.643</td><td class="num">1,85</td><td class="num pos">+1,9%</td><td class="num">164,22</td><td class="num pos">+2,4%</td></tr>
+            <tr><td>2016</td><td class="num">5.815</td><td class="num">1,90</td><td class="num pos">+3,0%</td><td class="num">160,51</td><td class="num neg">−2,3%</td></tr>
+            <tr><td>2017</td><td class="num">8.217</td><td class="num">2,68</td><td class="num pos">+41,3%</td><td class="num">165,15</td><td class="num pos">+2,9%</td></tr>
+            <tr><td>2018</td><td class="num">7.119</td><td class="num">2,32</td><td class="num neg">−13,4%</td><td class="num">164,18</td><td class="num neg">−0,6%</td></tr>
+            <tr><td>2019</td><td class="num">5.866</td><td class="num">1,91</td><td class="num neg">−17,6%</td><td class="num">159,73</td><td class="num neg">−2,7%</td></tr>
+            <tr><td>2020</td><td class="num">3.243</td><td class="num">1,05</td><td class="num neg">−44,7%</td><td class="num">142,48</td><td class="num neg">−10,8%</td></tr>
+            <tr><td>2021</td><td class="num">5.991</td><td class="num">1,95</td><td class="num pos">+84,7%</td><td class="num">157,19</td><td class="num pos">+10,3%</td></tr>
+            <tr><td>2022</td><td class="num">6.454</td><td class="num">2,09</td><td class="num pos">+7,7%</td><td class="num">166,49</td><td class="num pos">+5,9%</td></tr>
+            <tr><td>2023*</td><td class="num">5.564</td><td class="num">1,80</td><td class="num neg">−13,8%</td><td class="num">168,92</td><td class="num pos">+1,5%</td></tr>
+            <tr><td>2024*</td><td class="num">5.577</td><td class="num">1,81</td><td class="num pos">+0,2%</td><td class="num">160,41</td><td class="num neg">−5,0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">* Datos provisorios. Fuente: INDEC-GCBA.</p>
+    </section>
+
+    <!-- CORRELACIÓN POR SECTOR -->
+    <section>
+      <h2>Correlación por sector económico</h2>
+      <p>Se calculó la correlación entre la variación % interanual de cada sector del PGB y la variación % de divorcios. Los sectores están ordenados por correlación de Pearson.</p>
+      <div style="overflow-x:auto">
+        <table class="corr-table">
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th class="num">Pearson r</th>
+              <th class="num">p</th>
+              <th class="num">Spearman r</th>
+              <th class="num">p</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="sig">Servicios comunitarios, sociales y personales</td><td class="num sig pos">+0,73</td><td class="num">0,0002</td><td class="num pos">+0,45</td><td class="num">0,047</td></tr>
+            <tr><td class="sig">Comercio</td><td class="num sig pos">+0,62</td><td class="num">0,004</td><td class="num pos">+0,59</td><td class="num">0,006</td></tr>
+            <tr><td class="sig">Construcción</td><td class="num sig pos">+0,60</td><td class="num">0,005</td><td class="num pos">+0,54</td><td class="num">0,014</td></tr>
+            <tr><td class="sig">Industria manufacturera</td><td class="num sig pos">+0,59</td><td class="num">0,006</td><td class="num pos">+0,56</td><td class="num">0,010</td></tr>
+            <tr><td>PGB total</td><td class="num pos">+0,58</td><td class="num">0,008</td><td class="num pos">+0,60</td><td class="num">0,005</td></tr>
+            <tr><td>Hotelería y restaurantes</td><td class="num pos">+0,56</td><td class="num">0,011</td><td class="num pos">+0,53</td><td class="num">0,017</td></tr>
+            <tr><td>Transporte, almacenamiento y comunicaciones</td><td class="num pos">+0,52</td><td class="num">0,018</td><td class="num pos">+0,63</td><td class="num">0,003</td></tr>
+            <tr><td>Servicios sociales y de salud</td><td class="num pos">+0,51</td><td class="num">0,021</td><td class="num pos">+0,47</td><td class="num">0,037</td></tr>
+            <tr><td>Servicios inmobiliarios, empresariales y de alquiler</td><td class="num pos">+0,49</td><td class="num">0,027</td><td class="num pos">+0,58</td><td class="num">0,007</td></tr>
+            <tr><td>Enseñanza</td><td class="num">+0,32</td><td class="num">0,169</td><td class="num">+0,26</td><td class="num">0,262</td></tr>
+            <tr><td>Electricidad, gas y agua</td><td class="num">+0,27</td><td class="num">0,243</td><td class="num">+0,38</td><td class="num">0,099</td></tr>
+            <tr><td>Administración pública, defensa y seg. social</td><td class="num">+0,10</td><td class="num">0,678</td><td class="num">+0,35</td><td class="num">0,133</td></tr>
+            <tr><td>Intermediación financiera</td><td class="num">+0,05</td><td class="num">0,846</td><td class="num">+0,21</td><td class="num">0,366</td></tr>
+            <tr><td>Agricultura, ganadería, pesca y minas</td><td class="num neg">−0,33</td><td class="num">0,152</td><td class="num neg">−0,49</td><td class="num">0,027</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">N = 20 observaciones (2005–2024). En negrita: correlación significativa en ambos métodos (p &lt; 0,05).</p>
+      <p>Los sectores más correlacionados con los divorcios son aquellos vinculados al <strong>consumo urbano cotidiano</strong>: servicios personales, comercio, construcción e industria. Esto es consistente con la hipótesis de que el acceso económico al trámite (honorarios legales, vivienda, costo de vida separado) modera la tasa de divorcios más que el estrés conyugal asociado a las crisis. En el extremo opuesto, <strong>agricultura</strong> muestra correlación negativa, reflejando su dinámica desacoplada del ciclo urbano porteño.</p>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section>
+      <h2>Conclusiones</h2>
+      <ol>
+        <li><strong>Existe una correlación positiva moderada y significativa</strong> entre el ciclo económico de CABA y la cantidad de divorcios (Pearson r = 0,58, p = 0,008). Más economía, más divorcios — no al revés.</li>
+        <li><strong>La diferencia de tasa entre años de crisis y años de crecimiento no alcanza significancia estadística</strong> (Welch p = 0,081), en parte por el bajo número de observaciones y el peso distorsionante de 2020.</li>
+        <li><strong>2020 es un outlier institucional</strong>, no económico: la caída de divorcios responde al cierre de juzgados, como confirma el rebote de 2021 (+84,7%).</li>
+        <li><strong>2017 es un outlier legal</strong>: el pico ocurre con PGB plano, coherente con la entrada en vigor plena del nuevo Código Civil y Comercial.</li>
+        <li>Los sectores más correlacionados son los de <strong>consumo discrecional urbano</strong> (servicios personales, comercio, construcción), lo que apunta al costo económico de la separación como variable mediadora.</li>
+      </ol>
+    </section>
+
   </main>
 
   <script>
